@@ -1,0 +1,478 @@
+/* Version condensée : chargée après site.css du thème M2108 */
+:root{--espace:clamp(3.25rem,7vw,6rem);--sous-titre:clamp(1.7rem,3vw,2.5rem)}
+body{font-size:1.0625rem;line-height:1.5}
+h2{font-size:clamp(1.5rem,1.2rem + 1.1vw,2.1rem)}
+h3{font-size:1.15rem}
+p+p{margin-top:.75em}
+
+/* Une paire = deux sections côte à côte ; chaque section perd ses marges propres */
+.paire{display:grid;gap:var(--espace) clamp(1.8rem,4vw,3.5rem);padding-block:var(--espace)}
+.paire>section{padding:0;min-width:0;scroll-margin-top:var(--espace)}
+.paire>section>.cadre{padding-inline:0;max-width:none}
+
+/* Accueil : identique au thème M2108 (on annule seulement la taille de texte réduite) */
+.heros{font-size:1.125rem;line-height:1.6}
+
+/* Histoire et hommage */
+/* Même vert clair que le concert : la vague de l'accueil en est le bord */
+.fond-histoire{background:var(--sauge-clair)}
+/* La vague au-dessus est basse et le titre la suit de près */
+.heros .vague{display:block;height:clamp(3rem,6.4vw,6.5rem)}
+.paire-histoire{--haut:clamp(2rem,3.4vw,3.25rem);padding-top:var(--haut)}
+.paire-histoire>section{scroll-margin-top:var(--haut)}
+.histoire h2{font-size:min(5.7vw,clamp(1.5rem,1.2rem + 1.1vw,2.1rem))}
+.duo{grid-template-columns:minmax(0,1fr);gap:1.4rem;margin-top:var(--sous-titre);font-size:1.0625rem}
+/* Comme sur le flyer : grand M sur deux lignes */
+.duo p:first-child::first-letter{float:left;margin:.165em .045em 0 -.05em;font-size:3.3em;line-height:.72}
+.duo p{text-wrap:pretty}
+.duo p+p strong{display:block}
+.duo p+p::before{display:none}
+.hommage .vague{display:none}
+.hommage-texte{padding-top:0}
+.hommage-grille,.avec-photo{grid-template-columns:minmax(0,1fr);gap:1.4rem;margin-top:var(--sous-titre)}
+.avec-photo{grid-template-columns:minmax(0,11rem) minmax(0,1fr)}
+.avec-photo .hommage-photo{grid-row:1/3;width:auto;max-width:none;aspect-ratio:auto;min-height:15rem;margin:0;border-radius:4rem 4rem 0 4rem}
+.nom-code{gap:.8rem}
+.nom-code div,.nom-code div+div{min-height:11.5rem;padding:1.4rem .8rem 1rem}
+.nom-code div{border-radius:3rem 3rem 0 3rem}
+.nom-code div+div{border-radius:3rem 3rem 3rem 0}
+.nom-code dt{margin-bottom:.6rem}
+.nom-code svg{height:clamp(2.8rem,5vw,3.9rem)}
+.nom-code dd{font-size:1rem}
+.avec-photo .nom-code svg{height:clamp(1.9rem,3.4vw,2.7rem)}
+.avec-photo .nom-code dd{font-size:.9375rem}
+.hommage-suite{font-size:1.0625rem}
+
+/* Neuropathie : la photo en fond, le texte et les chiffres de part et d'autre du visage */
+.neuro-photo{inset:0 0 0 -6%}
+.neuro-photo img{object-position:50% 27%}
+.neuro-photo::after{content:"";position:absolute;inset:0;background:rgb(24 59 80/.5)}
+.neuro-grille{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:clamp(9.5rem,11.8vw,11.25rem);align-items:stretch;min-height:0;padding-block:var(--espace)}
+.neuro-texte,.chiffres{border-radius:2.6rem;padding:2rem}
+.neuro-texte{align-content:center;font-size:1.125rem;line-height:1.55}
+.neuro-texte h2{font-size:min(2.3vw,2.2rem);line-height:1.15;margin-bottom:1.3rem}
+.chiffres{align-content:space-between;gap:.9rem;padding-block:1.75rem 1.2rem}
+.chiffres li{gap:1.1rem;font-size:1rem;line-height:1.35}
+.chiffres strong{font-size:min(9.2vw,8.7rem);line-height:.88}
+/* Un chiffre à gauche, le suivant à droite */
+.chiffres li:nth-child(even){grid-template-columns:minmax(0,1fr) auto}
+.chiffres li:nth-child(even) strong{order:1}
+.chiffres a{margin-top:0;font-size:.875rem}
+
+/* Mission */
+.mission{padding-block:var(--espace)}
+.formes{margin-top:var(--sous-titre);gap:1rem}
+.forme,.forme+.forme{padding:1.6rem 2.2rem}
+.forme{border-radius:0 4rem 0 4rem}
+.forme+.forme{border-radius:4rem 4rem 4rem 0}
+
+/* En-tête en verre dépoli. Tout en haut de l'accueil il est invisible : c'est le rouge de l'affiche. Verre rouge tant qu'on défile sur l'affiche (.glisse),
+   puis verre blanc quand le programme arrive (.defile).
+   Le voile blanc garde le menu lisible quel que soit le fond. Menu du téléphone ouvert : fond plein. */
+.entete{-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+.entete.defile{background:rgb(255 255 255/.72)}
+.home .entete{margin-bottom:-5rem}
+.home .spectacle{padding-top:5rem}
+.home .entete:not(.defile){background:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:#0f0302}
+.home .entete.glisse:not(.defile){background:rgb(230 45 50/.86);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.entete.defile:has(.menu.ouvert){background:#fff}
+.home .entete:not(.defile):has(.menu.ouvert){background:#170604;color:#fff}
+.home .entete:not(.defile) .entete-logo img{content:url(img/logo-noir.svg)}
+.home .entete:not(.defile):has(.menu.ouvert) .entete-logo img{content:url(../m2108/assets/img/logo-clair.svg)}
+@media (max-width:959px){.home .entete:not(.defile) .menu{background:#170604}}
+.home .entete:not(.defile) .menu-barres{border-color:currentColor}
+.home .entete:not(.defile) .bouton{background:#fbc036;color:#170604}
+.home .entete:not(.defile) :focus-visible{outline-color:currentColor}
+
+/* Concert : l'affiche du spectacle. --u = largeur à l'écran d'un point de l'affiche */
+/* L'affiche est en Montserrat (licence libre, voir polices/OFL.txt). size-adjust la ramène à l'encombrement de Houschka */
+@font-face{font-family:Montserrat;src:url(polices/montserrat.woff2) format("woff2");font-weight:400 900;font-display:swap;size-adjust:92%}
+.spectacle-haut,.promesse{font-family:Montserrat,sans-serif}
+.spectacle{--rouge:#e62d32;--jaune:#fbc036;--noir:#170604;--u:min(1.4px,max(.88px,.0777vw),max(.88px,(100svh - 22.6rem)/498));overflow:hidden;background:var(--rouge);color:#fff}
+.spectacle img{height:auto}
+/* Sur ordinateur, l'affiche et son filet jaune remplissent exactement la fenêtre : --u et le titre suivent sa hauteur.
+   Si la largeur limite l'agrandissement, la place restante se répartit autour du titre (space-evenly) */
+.spectacle{--filet:clamp(12px,1.25vw,22px);--large:84rem}
+@media (min-width:960px) and (min-aspect-ratio:1/1){
+  .spectacle{--admin:0px;--u:max(.6px,min(2.4px,.0777vw,(83.6svh - 8.1rem - var(--filet) - var(--admin))/500));--large:max(84rem,var(--u)*1234)}
+  .admin-bar .spectacle{--admin:32px}
+  .spectacle-haut{min-height:calc(100svh - 5rem - var(--filet) - var(--admin));max-width:var(--large);padding-top:2.2rem;align-content:space-evenly}
+  .spectacle-haut .spectacle-tete{font-size:min(3.8vw,6.3svh)}
+}
+.spectacle-haut{position:relative;z-index:0;display:grid;grid-template-columns:minmax(0,1fr) calc(var(--u)*250) minmax(0,1fr);padding-block:clamp(1.6rem,2.4vw,2.2rem) calc(var(--u)*192)}
+.spectacle-titre{display:flex;flex-direction:column;align-items:center;margin:0;font-weight:800;font-size:1em;line-height:1;text-align:center;text-transform:uppercase}
+.spectacle-titre span{padding:.22em .5em .24em;background:var(--jaune);color:var(--noir);white-space:nowrap}
+.spectacle-titre span+span{position:relative;margin-top:-.06em;background:var(--noir);color:#fff}
+.spectacle-titre b{font-weight:inherit}
+/* La première ligne entre par la gauche, la seconde par la droite ; le titre du Splendid tombe ensuite */
+.spectacle-titre span{animation:entree .75s cubic-bezier(.2,.9,.3,1.06) .1s backwards}
+.spectacle-titre span:first-child{--de:-100vw}
+.spectacle-titre span+span{--de:100vw;animation-delay:.3s}
+@keyframes entree{from{transform:translateX(var(--de))}}
+/* Le Splendid en grand : il occupe la place libre jusqu'à la main du chanteur, sans agrandir l'affiche */
+.spectacle-gauche{display:flex;justify-content:flex-end;align-items:flex-start}
+.i-titre-splendid{flex:none;width:min(var(--u)*288,50vw - var(--u)*235 - 1.5rem);margin:calc(var(--u)*10) calc(var(--u)*110) calc(var(--u)*-70) 0}
+
+/* Le titre tombe morceau par morceau à l'arrivée, une fois penché à droite, une fois à gauche */
+.chute{position:relative;aspect-ratio:312/322}
+.chute img{position:absolute;--x:9rem;--a:24deg;animation:chute .62s linear backwards}
+.chute img:nth-child(even){--x:-9rem;--a:-24deg}
+.chute img:nth-child(1){left:13.14%;top:0.00%;width:73.72%;animation-delay:0.80s}
+.chute img:nth-child(2){left:0.00%;top:13.35%;width:84.94%;animation-delay:0.96s}
+.chute img:nth-child(3){left:87.50%;top:13.35%;width:12.50%;animation-delay:1.12s}
+.chute img:nth-child(4){left:0.00%;top:27.02%;width:100.00%;animation-delay:1.28s}
+.chute img:nth-child(5){left:0.00%;top:50.31%;width:83.97%;animation-delay:1.44s}
+.chute img:nth-child(6){left:86.54%;top:52.80%;width:13.46%;animation-delay:1.60s}
+.chute img:nth-child(7){left:0.00%;top:63.04%;width:100.00%;animation-delay:1.76s}
+@keyframes chute{
+  0%{transform:translate(var(--x),-46rem) rotate(var(--a));animation-timing-function:cubic-bezier(.45,0,.9,.6)}
+  58%{transform:rotate(calc(var(--a)*-.28));animation-timing-function:cubic-bezier(.2,.6,.4,1)}
+  78%{transform:translateY(-.7rem) rotate(calc(var(--a)*.14));animation-timing-function:ease-in}
+  100%{transform:none}
+}
+.spectacle-droite{position:relative;left:calc(var(--u)*20);grid-column:3;min-width:calc(var(--u)*360);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(var(--u)*293);padding-top:calc(var(--u)*12)}
+/* Le lieu et la date penchent ensemble, d'un seul bloc ; avec le lecteur en dessous */
+.lieu-date{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;transform:rotate(-4deg)}
+.i-titre-cirque{width:calc(var(--u)*250);margin-top:0}
+.spectacle-date{margin:calc(var(--u)*8) 0 0;padding:.27em .7em .28em;background:var(--jaune);color:var(--noir);font-weight:800;font-size:calc(var(--u)*26);line-height:1.1;text-transform:uppercase;white-space:nowrap}
+/* Le lieu tombe comme le titre du Splendid, la date s'imprime d'un coup de tampon, puis l'ensemble se balance comme une enseigne */
+.lieu-date{--t:2.3s}
+.lieu-date.tard{--t:.1s}
+.lieu-date .i-titre-cirque{--x:9rem;--a:20deg;animation:chute .7s linear var(--t) backwards}
+.spectacle-date{animation:tampon .5s linear calc(var(--t) + .6s) backwards}
+.lieu-date.attend>*{animation-play-state:paused;visibility:hidden}
+.en-scene .lieu-date{animation:enseigne 5s ease-in-out calc(var(--t) + 1.4s) infinite}
+@keyframes tampon{0%{opacity:0;transform:scale(2.6) rotate(9deg);animation-timing-function:cubic-bezier(.5,0,1,.6)}50%{opacity:1;transform:scale(.92);animation-timing-function:ease-out}75%{transform:scale(1.05) rotate(-1.5deg)}100%{transform:none}}
+@keyframes enseigne{0%,100%{transform:rotate(-4deg)}25%{transform:rotate(-5.3deg)}75%{transform:rotate(-2.7deg)}}
+@media (prefers-reduced-motion:reduce){.en-scene .lieu-date,.lieu-date>*{animation:none!important}}
+/* Le cirque, en décor derrière le chanteur */
+.spectacle .i-cirque{position:absolute;z-index:-1;left:calc(50% - var(--u)*235);bottom:calc(var(--u)*-19);width:calc(var(--u)*470);transform:rotate(2.55deg)}
+/* Projecteurs : quatre faisceaux, un jaune, un blanc, partent du toit du cirque et balaient le ciel. Ils s'effacent vers le haut, et ceux de gauche
+   s'arrêtent au bord du titre du Splendid : jaune sur jaune, il deviendrait illisible */
+.faisceaux{position:absolute;z-index:-1;left:50%;bottom:0;pointer-events:none;animation:allume 1.4s ease-out 1.6s backwards}
+.faisceaux i{--teinte:251 192 54;position:absolute;left:calc(var(--u)*(var(--x) - 75));bottom:calc(var(--u)*var(--y));width:calc(var(--u)*150);height:calc(var(--u)*640);background:linear-gradient(to top,rgb(var(--teinte)/.75),rgb(var(--teinte)/.34) 35%,rgb(var(--teinte)/.12) 70%,rgb(var(--teinte)/0));clip-path:polygon(48% 100%,52% 100%,100% 0,0 0);transform-origin:50% 100%;animation:balaie var(--duree) ease-in-out infinite alternate paused}
+.faisceaux i:nth-child(1){--x:-144;--y:176;--de:-21deg;--a:4deg;--duree:6.5s}
+.faisceaux i:nth-child(2){--x:-50;--y:188;--de:10deg;--a:-26deg;--duree:8s}
+.faisceaux i:nth-child(3){--x:50;--y:188;--de:-10deg;--a:26deg;--duree:7.2s}
+.faisceaux i:nth-child(4){--x:141;--y:176;--de:44deg;--a:10deg;--duree:5.8s}
+.faisceaux i:nth-child(even){--teinte:255 255 255}
+.en-scene .faisceaux i{animation-play-state:running}
+@keyframes balaie{from{transform:rotate(var(--de))}to{transform:rotate(var(--a))}}
+@keyframes allume{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.faisceaux,.faisceaux i{animation:none}.faisceaux i{transform:rotate(var(--a))}}
+/* Le lecteur : une platine sous la date, dans le même axe. Le bras se pose et avance avec la chanson, l'anneau jaune se remplit */
+.son{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*7);margin-top:max(.8rem,var(--u)*16);color:#000}
+/* Entrée : le disque arrive en roulant depuis la droite, puis le bras, les flèches et le titre se posent */
+.son{--t:2.9s}
+.son.tard{--t:.5s}
+.son-jouer{animation:roule 1s cubic-bezier(.2,.75,.3,1) var(--t) backwards}
+.son-fleche,.son-bras{animation:allume .3s ease-out calc(var(--t) + .95s) backwards}
+.son-titre{--pose:pose .4s cubic-bezier(.2,.9,.3,1.3) calc(var(--t) + 1s) backwards;animation:var(--pose)}
+.son.attend *{animation-play-state:paused!important}
+@keyframes roule{0%{transform:translateX(60vw) rotate(900deg)}80%{transform:translateX(-.5rem) rotate(-14deg)}100%{transform:none}}
+@keyframes pose{from{opacity:0;transform:rotate(-4deg) translateY(1rem) scale(.6)}}
+.son button{padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.son-choix{display:flex;align-items:center}
+.son-jouer>svg{display:block;width:max(var(--u)*82,3.4rem);height:auto;overflow:visible;transition:transform .25s}
+.son-jouer:hover>svg{transform:scale(1.06)}
+.son-piste,.son-avance{fill:none;stroke-width:2}
+.son-piste{stroke:var(--noir);stroke-opacity:.28}
+.son-avance{stroke:var(--jaune);stroke-dasharray:var(--avance,0) 100}
+.son-disque{transform-origin:50% 50%;animation:disque 2.4s linear infinite paused}
+.joue .son-disque{animation-play-state:running}
+.son-bras{transform-origin:66px 8px;transition:transform .7s cubic-bezier(.5,0,.2,1)}
+.joue .son-bras{transform:rotate(calc(20deg + var(--avance,0)*.13deg))}
+.son-pause,.joue .son-lire{display:none}
+.joue .son-pause{display:block}
+.son-fleche{display:grid;place-items:center;width:1.75rem;height:2.5rem}
+.son-fleche svg{width:max(.7rem,var(--u)*11);fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linejoin:round;transition:transform .2s}
+.son-fleche:hover svg{transform:scale(1.3)}
+.son-titre{padding:.4em .75em;background:var(--noir);color:#fff;font-weight:800;font-size:max(.75rem,var(--u)*12.8);line-height:1.1;text-align:center;white-space:nowrap;transform:rotate(-4deg)}
+.son-titre.neuf{animation:var(--pose),etiquette .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes etiquette{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.son-notes{position:absolute;left:50%;top:0;pointer-events:none}
+.son-notes svg{position:absolute;width:.95rem;max-width:none;fill:var(--jaune);opacity:0}
+.son-notes svg:nth-child(1){left:-2.6rem;--x:-.9rem}
+.son-notes svg:nth-child(2){left:-.4rem;--x:.5rem;fill:#fff}
+.son-notes svg:nth-child(3){left:1.5rem;--x:1.1rem}
+.joue .son-notes svg{animation:note 2.7s ease-out infinite}
+.joue .son-notes svg:nth-child(2){animation-delay:.9s}
+.joue .son-notes svg:nth-child(3){animation-delay:1.8s}
+@keyframes note{0%{opacity:0;transform:translate(0,.7rem) scale(.5)}25%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),-1.9rem) rotate(14deg)}}
+@media (prefers-reduced-motion:reduce){.son-disque,.son-titre.neuf,.joue .son-notes svg{animation:none}.son-bras{transition:none}}
+@keyframes disque{to{transform:rotate(1turn)}}
+/* Qui organise : une étiquette blanche d'une ligne, posée à cheval sur le bas du titre */
+.spectacle-tete{position:relative;z-index:2;grid-column:1/-1;justify-self:center;margin-bottom:.9rem;font-size:min(3.8vw,3.25rem);transform:rotate(-1deg)}
+.initiative{position:absolute;right:1.6em;top:calc(100% - .55em);margin:0;padding:.42em .8em .46em;background:#fff;color:var(--noir);font-weight:700;font-size:max(.8125rem,.34em);line-height:1.2;white-space:nowrap;animation:entree .75s cubic-bezier(.2,.9,.3,1.06) .55s backwards;--de:100vw}
+.initiative b{font-weight:900}
+
+.orchestre{position:absolute;inset:auto var(--marge) 0;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+/* Entrée : cachés derrière le cirque, ils glissent vers les côtés puis font un pas en avant.
+   --x = distance entre le bord et le centre du personnage (négative à droite) */
+.m{flex:none;position:relative;--demi:calc(min(var(--large),100vw)/2 - var(--marge) - 60*var(--u));transform-origin:50% 100%;animation:sortie 1.15s cubic-bezier(.3,.1,.3,1) var(--t) backwards}
+.m-couple{--x:63;--t:.9s}
+.m-trompette{--x:196;--t:1.15s}
+.m-saxo{--x:297;--t:1.4s}
+.m-guitare{--x:-35;--t:1s}
+.m-trompette-2{--x:-117;--t:1.25s}
+.m-saxo-2{--x:-200;--t:1.5s}
+.m-chanteuse{--x:-277;--t:1.7s}
+.musiciens:last-child .m{--demi:calc(60*var(--u) + var(--marge) - min(var(--large),100vw)/2)}
+.orchestre.attend .m{animation-play-state:paused}
+@keyframes sortie{
+  0%{z-index:-2;transform:translate(calc(var(--demi) - var(--x)*var(--u))) scale(.8)}
+  74%{z-index:-2;transform:translateY(0) scale(.8)}
+  75%{z-index:0}
+  88%{transform:translateY(-6%) scale(1.03)}
+  100%{z-index:0;transform:none}
+}
+.musiciens{display:flex;align-items:flex-end;gap:calc(var(--u)*7)}
+.musiciens img{display:block;margin-bottom:-2px;transform-origin:50% 100%}
+.i-couple{width:calc(var(--u)*127)}
+.i-trompette{width:calc(var(--u)*125)}
+.i-saxo{width:calc(var(--u)*62)}
+.i-chanteuse{width:calc(var(--u)*67)}
+.i-saxo-2{width:calc(var(--u)*72)}
+.i-trompette-2{width:calc(var(--u)*80)}
+.i-guitare{width:calc(var(--u)*70)}
+.crooner{position:absolute;left:calc(50% - var(--u)*205);bottom:-2px;width:calc(var(--u)*327);height:calc(var(--u)*443);overflow:visible}
+
+/* Mouvement : chacun se balance depuis ses pieds, sur le même tempo */
+.corps{transform-origin:560px 885px}
+.tete{transform-origin:508px 522px}
+.main-g{transform-origin:363px 553px}
+.main-d{transform-origin:607px 644px}
+.en-scene .musiciens img{animation:swing 1.2s ease-in-out infinite alternate}
+.en-scene .m:nth-child(even) img{animation-direction:alternate-reverse}
+.en-scene .musiciens .i-couple,.en-scene .musiciens .i-trompette-2{animation-name:pas}
+.en-scene .musiciens .i-guitare{animation-duration:.6s}
+.en-scene .corps{animation:corps 2.4s ease-in-out infinite alternate}
+.en-scene .tete{animation:tete 1.2s ease-in-out infinite alternate}
+.en-scene .main-g{animation:main 1.2s ease-in-out infinite alternate}
+.en-scene .main-d{animation:main 1.2s ease-in-out infinite alternate-reverse}
+.spectacle.arret .lieu-date,.spectacle.arret .faisceaux i,.spectacle.arret .son-disque,.spectacle.arret .son-notes svg,.spectacle.arret .orchestre *{animation-play-state:paused!important}
+@keyframes swing{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@keyframes pas{0%{transform:rotate(-2deg)}50%{transform:translateY(-3%)}100%{transform:rotate(2deg)}}
+@keyframes corps{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+@keyframes tete{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+@keyframes main{from{transform:rotate(-9deg)}to{transform:rotate(10deg)}}
+.spectacle-pause{position:absolute;top:.5rem;right:var(--marge);padding:.4rem 0;border:0;background:none;color:var(--nuit);font:inherit;font-size:.875rem;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
+.spectacle-pause[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.spectacle-pause{display:none}}
+
+/* Le bord de la scène : un filet jaune entre l'affiche et le programme */
+.spectacle-haut+.planches{border-top:var(--filet) solid var(--jaune)}
+/* La promesse, sur le rouge de l'affiche. Le filet jaune au-dessus sert de sol aux musiciens */
+.promesse{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:clamp(.8rem,1.6vw,1.5rem);margin:0;padding:calc(.7rem - 3px) var(--marge);border-top:6px solid var(--jaune);background:var(--rouge);color:var(--noir);font-weight:800;font-size:clamp(1.175rem,.6rem + 1.15vw,1.7rem);line-height:1.2}
+.promesse strong{font-size:2.4em;line-height:1;white-space:nowrap;word-spacing:-.14em}
+.promesse span span{display:block;text-wrap:balance}
+.promesse a{color:inherit;text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.16em}
+.promesse a:hover{color:#fff}
+.promesse a:focus-visible{outline-color:var(--noir)}
+/* Passage vers la section suivante : la vague */
+.spectacle .vague{display:block;margin:0 0 -1px;background:var(--sauge-clair);transform:scaleX(-1)}
+.spectacle+.heros .heros-grille{padding-top:clamp(1rem,2vw,1.75rem)}
+
+/* Sous l'affiche, retour aux couleurs de l'association : le programme, puis de quoi venir */
+.planches{position:relative;background:var(--sauge-clair);color:var(--nuit);padding-block:clamp(3rem,5vw,4.5rem) clamp(1.5rem,2.5vw,2.25rem)}
+.programme{--ecart:clamp(2.5rem,6vw,6rem);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ecart);text-align:center}
+.programme>div{position:relative}
+.programme>div+div::before{content:"";position:absolute;left:calc(var(--ecart)/-2 - 3px);top:0;bottom:0;width:6px;border-radius:50%;background:var(--corail)}
+.programme h3{margin:0;font-weight:700;font-size:clamp(1.5rem,1rem + 1.4vw,2.1rem);line-height:1.2;text-wrap:balance}
+.surtitre{display:block;margin-bottom:.35rem;font-family:Norican,cursive;font-weight:400;font-size:1.15em;line-height:1.2}
+.programme p{max-width:30rem;margin:.9rem auto 0;font-size:1.125rem;line-height:1.6;text-wrap:balance}
+.venir{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(.9rem,1.5vw,1.3rem) clamp(1.4rem,2.2vw,2rem);align-items:center;margin-top:clamp(2.5rem,4.5vw,4rem);padding:clamp(1.8rem,3vw,2.6rem) clamp(2.2rem,3.6vw,3.2rem) clamp(1.8rem,3vw,2.6rem) clamp(2.2rem,4.2vw,3.6rem);border-radius:12rem;background:var(--creme)}
+.venir svg{width:clamp(5.5rem,8vw,7.5rem);color:var(--sauge)}
+/* Le titre prend toute la largeur, au-dessus de la phrase et du bouton : sa taille suit la place disponible */
+@media (max-width:1279px){.venir{border-radius:7rem}}
+/* Le bouton d'achat : bleu nuit, pour ne pas se confondre avec les traits corail */
+.venir-bouton{padding:1.45rem 2rem 1.25rem;border-radius:3rem;background:var(--nuit);color:var(--creme);font-weight:700;font-size:clamp(1.1875rem,.9rem + .8vw,1.5rem);line-height:1.2;text-align:center;text-decoration:none;text-transform:uppercase;white-space:nowrap;transition:background-color .2s,color .2s}
+.venir-bouton:hover{background:var(--corail);color:var(--nuit)}
+.venir-passe{grid-template-columns:minmax(0,1fr);text-align:center}
+.venir-texte{position:relative;container-type:inline-size;padding-left:1.6rem;font-size:clamp(1.0625rem,.9rem + .35vw,1.1875rem);line-height:1.45}
+.venir-texte::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:50%;background:var(--corail)}
+.venir-texte p{margin:0}
+.venir-texte strong{display:block;margin-bottom:.45rem;font-weight:900;font-size:clamp(1.04em,4cqi,1.4em);line-height:1.2;color:var(--sauge-fonce);text-wrap:balance}
+.venir-texte strong span{display:block;text-wrap:balance}
+.venir-texte strong a{color:inherit;text-decoration-thickness:.1em;text-underline-offset:.16em}
+.venir-texte strong a:hover{color:var(--nuit)}
+.venir-texte .venir-objectif{margin-bottom:.35rem;font-size:1.4em;line-height:1.1}
+.venir-objectif b{font-weight:900;font-size:1.65em;white-space:nowrap}
+.venir-passe .venir-texte{padding:0}
+.venir-passe .venir-texte::before{display:none}
+.venir-action{display:grid;gap:1.1rem;text-align:center}
+/* Prix et bouton à gauche, mégaphone à droite, retourné pour parler vers le texte */
+.venir:not(.venir-passe) .venir-action{order:-1}
+.venir>svg{order:1;transform:scaleX(-1)}
+.venir-prix{margin:0;line-height:1;white-space:nowrap}
+.venir-prix strong{display:block;font-weight:900;font-size:clamp(3.6rem,2.4rem + 2.8vw,5rem);line-height:.95}
+.venir-prix span{display:block;font-size:clamp(1.25rem,1rem + .6vw,1.5rem)}
+.venir-action .pratique{display:grid;gap:.6rem;margin:0}
+.venir-action .pratique div{max-width:none}
+.planches :focus-visible{outline-color:var(--nuit)}
+.a-venir{margin-top:.9rem}
+.pratique{padding:0}
+
+
+/* Dons : la page « Ensemble » du flyer */
+.dons{padding-block:var(--espace)}
+.dons h2{font-size:min(7.4vw,clamp(1.9rem,1.3rem + 2vw,2.9rem));text-align:center}
+.annonce{display:flex;align-items:center;justify-content:center;gap:clamp(1.5rem,4vw,3.5rem);width:fit-content;max-width:100%;margin:clamp(1.8rem,3vw,2.5rem) auto 0;padding:clamp(1.5rem,2.6vw,2.2rem) clamp(2.5rem,6vw,5rem);border-radius:9rem;background:var(--sauge-clair)}
+.annonce svg{flex:none;width:clamp(6.5rem,14vw,11rem);color:var(--creme)}
+.annonce p{display:grid;justify-items:start;margin:0;font-size:clamp(1.5rem,1rem + 1.9vw,2.4rem);line-height:1.15;text-transform:uppercase}
+.annonce strong{letter-spacing:.05em}
+.annonce a{margin-top:.55rem;padding:.6rem 1.4rem;border-radius:2rem;background:var(--corail);color:var(--nuit);font-weight:700;font-size:clamp(1rem,.8rem + .7vw,1.3rem);line-height:1.2;text-decoration:none;transition:background .2s}
+.annonce a:hover{background:var(--creme)}
+.dons-titre{margin:clamp(2.5rem,4.5vw,4rem) 0 0;font-size:clamp(1.5rem,1.1rem + 1.4vw,2.1rem);text-align:center}
+/* Le chemin des dons : trois étapes posées sur un long trait corail */
+.chemin{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,3vw,3rem);margin:clamp(1.6rem,2.6vw,2.2rem) 0 0;padding:0;list-style:none;text-align:center;line-height:1.5;text-wrap:balance}
+.chemin::before{content:"";position:absolute;left:4%;right:4%;top:calc(.9rem - 3px);height:6px;border-radius:50%;background:var(--corail)}
+.chemin li{position:relative;padding-top:3rem;font-size:1.125rem}
+.chemin li::before{content:"";position:absolute;left:calc(50% - .9rem);top:0;width:1.8rem;height:1.8rem;border:.35rem solid var(--creme);border-radius:50%;background:var(--sauge-fonce)}
+.chemin-quand{font-family:Norican,cursive;font-size:1.5rem;line-height:1.2;color:var(--sauge-fonce)}
+.chemin h4{margin:.2rem 0 .5rem;font-weight:700;font-size:1.4rem;line-height:1.2}
+.chemin p{margin:0}
+.chemin a{display:inline-block;padding-block:.35rem;font-weight:700}
+/* Particuliers en clair, entreprises en foncé */
+.donateurs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:clamp(2.5rem,4.5vw,4rem)}
+.donateurs>div{display:flex;flex-direction:column;align-items:center;padding:clamp(1.6rem,3vw,2.6rem) clamp(1.4rem,3vw,2.6rem);border-radius:4rem 4rem 0 4rem;background:var(--sauge-clair);font-size:1.125rem;line-height:1.45;text-align:center;text-wrap:balance}
+.donateurs>div+div{border-radius:4rem 4rem 4rem 0;background:var(--sauge-fonce);color:var(--creme)}
+.donateurs h3{margin:0 0 1.1rem;font-size:clamp(1.35rem,1.1rem + .9vw,1.75rem)}
+.donateurs p{margin:0 0 .9rem}
+.donateurs .taux{display:block;margin-bottom:.2rem;font-weight:900;font-size:clamp(4rem,2.6rem + 4vw,6rem);line-height:1}
+.donateurs .bouton{margin-top:auto;background:var(--nuit);color:var(--creme)}
+.donateurs .bouton:hover{background:var(--corail);color:var(--nuit)}
+.donateurs>div+div .bouton{background:var(--corail);color:var(--nuit)}
+.donateurs>div+div .bouton:hover,.donateurs>div+div .bouton:focus-visible{background:var(--creme);color:var(--nuit)}
+.donateurs>div+div :focus-visible{outline-color:var(--creme)}
+.fiscal-note{max-width:46rem;margin:clamp(1.8rem,3vw,2.5rem) auto 0;font-size:.9375rem;line-height:1.5;text-align:center;text-wrap:balance}
+.benevoles{margin-top:clamp(2rem,3.5vw,3rem);border-radius:4rem;padding:1.7rem 2.2rem;font-size:1.1875rem;line-height:1.5}
+
+/* Partenaires */
+.partenaires{padding-block:0 var(--espace)}
+.partenaires ul{margin-top:var(--sous-titre);gap:1.2rem 2.4rem}
+.partenaires img{max-width:8rem;max-height:3.6rem}
+
+/* Questions, mot du président, formulaire */
+.contact{padding-block:var(--espace)}
+.contact-grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.8rem,4vw,3.5rem);align-items:start}
+.contact .faq{padding:0}
+.contact .faq-grille{display:block;padding:0}
+.contact details{border-color:rgb(24 59 80/.22)}
+.contact summary{padding:.7rem 0;font-size:1.0625rem}
+.contact details p{padding-bottom:.8rem}
+.contact .faq h2{margin-bottom:1.2rem}
+.president{margin-top:1.6rem;font-size:1.0625rem}
+.president .script{font-size:clamp(1.6rem,1.3rem + 1vw,2.1rem);margin-bottom:.3rem}
+.signature{margin-top:.9rem}
+.carte-form{border-radius:0 4.5rem 0 4.5rem;padding:1.8rem 2.2rem 2rem}
+.carte-form h2{margin-bottom:1.5rem}
+form{gap:.8rem 1rem}
+.etat:empty{margin-bottom:-.8rem}
+label{margin-bottom:.2rem}
+input,select,textarea{min-height:2.75rem;padding:.5rem .9rem}
+textarea{height:6.2rem}
+
+/* Pied */
+.pied{padding-block:1.5rem 1rem}
+.pied img{width:9rem}
+.pied a{padding-block:.2rem}
+.pied-note{margin-top:.8rem}
+
+@media (min-width:960px){
+  .paire-histoire{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .paire-histoire{column-gap:clamp(2.5rem,5vw,4.5rem)}
+  .paire-histoire h2{font-size:min(2.7vw,2.1rem)}
+  .paire-histoire .histoire>.cadre{display:flex;flex-direction:column;height:100%}
+  .paire-histoire .duo{flex:1;grid-template-rows:auto 1fr}
+}
+/* Jusqu'à 1149 px, la photo passe en bandeau au-dessus du texte et des chiffres */
+@media (max-width:1149px){
+  .neuro-photo{position:relative;inset:auto;height:min(38vw,17rem)}
+  .neuro-photo img{object-position:50% 30%}
+  .neuro-photo::after{background:rgb(24 59 80/.25)}
+  .chiffres strong{font-size:clamp(5.1rem,8.6vw,7.2rem)}
+  .neuro-texte,.chiffres{padding:1.6rem}
+  .chiffres{padding-block:1.2rem}
+  .neuro-texte h2{font-size:min(3.4vw,2.1rem)}
+  .neuro-texte{font-size:1.0625rem}
+  .neuro-grille{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1rem;margin-top:-2.5rem;padding-block:0 var(--espace)}
+}
+@media (max-width:959px){
+  .spectacle{--u:min(.95px,.124vw)}
+  .spectacle-haut{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 1.5rem;justify-items:center;padding-bottom:calc(var(--u)*480)}
+  .spectacle-gauche{display:contents}
+  .i-titre-splendid{width:min(23rem,92%);margin:0}
+  .spectacle-droite{left:0;grid-column:2;min-width:0;min-height:0;justify-content:center;padding:0}
+  .lieu-date{left:0}
+  .i-titre-cirque{width:min(20rem,100%);margin:0}
+  .spectacle-date{margin:1rem 0 0;font-size:min(3vw,1.7rem)}
+  .venir{grid-template-columns:minmax(0,1fr) auto;border-radius:5rem}
+  .venir:not(.venir-passe) .venir-action{order:2;grid-column:1/-1;margin-top:.8rem}
+  .venir-passe{grid-template-columns:minmax(0,1fr)}
+  .forme,.forme+.forme{padding:1.6rem}
+  .nom-code svg{height:min(9vw,4.4rem)}
+  .neuro-texte{align-content:center}
+  .contact-grille{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+  .carte-form{padding-inline:1.6rem}
+}
+@media (max-width:700px){
+  .heros{font-size:1.0625rem}
+  .neuro-grille,.formes,.contact-grille{grid-template-columns:minmax(0,1fr)}
+  .neuro-photo{height:46vw}
+  .neuro-grille{gap:.8rem}
+  .neuro-texte,.chiffres{border-radius:2rem;padding:1.4rem 1.3rem}
+  .chiffres li{grid-template-columns:auto minmax(0,1fr);gap:.9rem}
+  .chiffres li:nth-child(even){grid-template-columns:minmax(0,1fr) auto}
+  .chiffres strong{font-size:min(20.5vw,7rem)}
+  .neuro-texte h2{font-size:min(7.4vw,2.1rem)}
+  .forme,.forme+.forme{padding:1.5rem 1.4rem}
+  .forme{border-radius:0 3.2rem 0 3.2rem}
+  .forme+.forme{border-radius:3.2rem 3.2rem 3.2rem 0}
+  .avec-photo{grid-template-columns:minmax(0,1fr)}
+  .avec-photo .hommage-photo{grid-row:auto;min-height:0;aspect-ratio:1.3}
+  .nom-code svg,.avec-photo .nom-code svg{height:min(13.5vw,4.2rem)}
+  .nom-code div,.nom-code div+div{min-height:10rem;padding-inline:.5rem}
+  .spectacle{--u:min(1px,.17vw)}
+  .spectacle-haut{grid-template-columns:minmax(0,1fr)}
+  .spectacle-droite{grid-column:1;order:2}
+  .spectacle-tete{margin-bottom:.4rem;font-size:6.8vw}
+  .initiative{position:relative;right:auto;top:auto;width:max-content;margin:-.5em auto 0;font-size:max(.75rem,3.4vw);text-align:center}
+  .initiative span{display:block}
+  .spectacle-titre b{display:block}
+  .spectacle-date{font-size:min(6.3vw,2rem)}
+  .m-trompette,.m-saxo-2{display:none}
+  .m-saxo{--x:165}
+  .m-chanteuse{--x:-198}
+  .promesse{flex-direction:column;gap:.2rem;text-align:center}
+  .promesse strong{font-size:2.9em}
+  .programme{grid-template-columns:minmax(0,1fr)}
+  .venir{grid-template-columns:minmax(0,1fr);gap:1.3rem;padding:1.8rem 1.4rem 1.4rem;border-radius:3.5rem;text-align:center}
+  .venir svg{width:7rem;margin-inline:auto}
+  .venir>svg{order:-1;transform:none}
+  .venir-bouton{padding-inline:1rem;font-size:min(5.4vw,1.1875rem)}
+  .programme>div+div::before{left:calc(50% - 4rem);top:calc(var(--ecart)/-2 - 2px);bottom:auto;width:8rem;height:4px}
+  .planches{padding-top:1rem}
+  .venir-texte{padding:1.4rem 0 0}
+  .venir-texte::before{left:calc(50% - 4rem);bottom:auto;width:8rem;height:4px}
+  .spectacle-pause{position:static;display:block;margin:0 auto 1.6rem}
+  .programme p,.benevoles{font-size:1.0625rem}
+  .a-venir a{display:table}
+  .annonce{gap:min(3vw,1.1rem);padding:1.5rem min(5vw,1.8rem);border-radius:5rem}
+  .annonce svg{width:19vw}
+  .annonce p{font-size:min(5.4vw,1.75rem);white-space:nowrap}
+  .annonce strong{letter-spacing:.02em}
+  .annonce a{padding:.8rem min(3.2vw,1rem);font-size:min(3.4vw,1rem)}
+  .chemin{grid-template-columns:minmax(0,1fr);gap:1.8rem;text-align:left}
+  .chemin::before{left:calc(.9rem - 3px);right:auto;top:0;bottom:0;width:6px;height:auto}
+  .chemin li{padding:0 0 0 3rem;font-size:1.0625rem}
+  .chemin li::before{left:0;top:.1rem}
+  .donateurs{grid-template-columns:minmax(0,1fr)}
+  .donateurs>div,.donateurs>div+div{border-radius:3.2rem 3.2rem 0 3.2rem;font-size:1.0625rem}
+  .donateurs>div+div{border-radius:3.2rem 3.2rem 3.2rem 0}
+  .benevoles{border-radius:2.4rem;padding:1.3rem 1.4rem}
+  .carte-form{border-radius:0 3.2rem 0 3.2rem;padding:1.6rem 1.3rem 2rem}
+}
+@media (max-width:460px){
+  .pied-grille{gap:1rem}
+}
